@@ -1,0 +1,120 @@
+/* Lexicon Forge: the look. A smith's forge at night — charcoal iron,
+   ember amber and molten gold — set in system type only, so the page
+   loads nothing from the network. The layout is fixed at desktop width:
+   the panel stays 860px wide so every screenshot reads at a glance. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #17120d;
+  color: #f3e7d3;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+#app { min-height: 100%; display: flex; flex-direction: column; }
+#status {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+.topbar {
+  display: flex; align-items: center; gap: 28px;
+  padding: 14px 28px;
+  background: #241a10;
+  border-bottom: 3px solid #b96a1b;
+  font-family: 'Trebuchet MS', Verdana, sans-serif;
+}
+.topbar.hidden { display: none; }
+.brand { font-size: 24px; font-weight: bold; letter-spacing: 3px; color: #ffb347; }
+.timer { font-size: 26px; font-weight: bold; color: #ffe9b0; }
+.timer.low { color: #ff5a3c; }
+.score { margin-left: auto; font-size: 20px; font-weight: bold; color: #ffd97a; }
+.combo { font-size: 20px; font-weight: bold; color: #ff9d4d; }
+
+.stage {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  padding: 28px;
+  background:
+    radial-gradient(ellipse at 50% 120%, rgba(185, 106, 27, 0.35), transparent 60%),
+    #17120d;
+}
+.panel {
+  width: 860px; max-width: 94vw;
+  background: #2a1f14;
+  border: 2px solid #b96a1b;
+  border-radius: 14px;
+  padding: 30px 38px 34px;
+  box-shadow: 0 0 0 4px #17120d, 0 0 44px rgba(255, 150, 50, 0.18);
+}
+.title {
+  margin: 0 0 6px; text-align: center;
+  font-size: 54px; letter-spacing: 6px; color: #ffb347;
+  text-shadow: 0 3px 0 #7a3c08, 0 0 26px rgba(255, 160, 60, 0.45);
+}
+.tagline { text-align: center; font-size: 21px; font-style: italic; color: #e8d5b5; margin: 0 0 16px; }
+.twist {
+  background: #3a2410; border-left: 5px solid #ffb347;
+  padding: 12px 16px; font-size: 18px; line-height: 1.45; margin: 0 0 18px;
+}
+.rules { font-size: 18px; line-height: 1.55; margin: 0 0 16px; padding-left: 26px; }
+.rules li { margin-bottom: 6px; }
+.controls {
+  font-family: 'Trebuchet MS', Verdana, sans-serif;
+  font-size: 15px; color: #d9c49a; text-align: center; margin: 0 0 20px;
+}
+.big-button, .forge-button {
+  display: block; margin: 0 auto; cursor: pointer;
+  font-family: 'Trebuchet MS', Verdana, sans-serif; font-weight: bold;
+  color: #241503; background: linear-gradient(#ffd97a, #ff9d2e);
+  border: 2px solid #ffcf6e; border-radius: 10px;
+  box-shadow: 0 4px 0 #7a3c08;
+}
+.big-button { font-size: 24px; letter-spacing: 2px; padding: 14px 44px; }
+.big-button:active, .forge-button:active { transform: translateY(3px); box-shadow: 0 1px 0 #7a3c08; }
+
+.puzzle-head { display: flex; justify-content: space-between; font-family: 'Trebuchet MS', Verdana, sans-serif; }
+.puzzle-no { font-size: 18px; font-weight: bold; letter-spacing: 2px; color: #ffb347; }
+.clue-label { font-size: 15px; letter-spacing: 2px; color: #d9c49a; }
+.clue { font-size: 26px; font-style: italic; text-align: center; margin: 14px 0 22px; line-height: 1.4; }
+
+.anvil {
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  background: #1c130a; border: 2px solid #6b4a22; border-radius: 12px;
+  padding: 18px; margin-bottom: 20px;
+}
+.slot {
+  width: 190px; height: 64px; display: flex; align-items: center; justify-content: center;
+  font-family: 'Trebuchet MS', Verdana, sans-serif; font-size: 26px; font-weight: bold; letter-spacing: 2px;
+  color: #8a6f4d; background: #241a10; border: 2px dashed #6b4a22; border-radius: 8px;
+}
+.slot.filled { color: #ffd97a; border-style: solid; border-color: #ffb347; background: #3a2410; }
+.plus { font-size: 34px; color: #ffb347; font-weight: bold; }
+.forge-button { font-size: 22px; letter-spacing: 2px; padding: 12px 30px; margin: 0; }
+.forge-button:disabled { opacity: 0.4; cursor: default; }
+
+.rack { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 18px; }
+.tile {
+  min-width: 120px; padding: 14px 18px; cursor: pointer;
+  font-family: 'Trebuchet MS', Verdana, sans-serif; font-size: 22px; font-weight: bold; letter-spacing: 2px;
+  color: #f3e7d3; background: #3d2c17; border: 2px solid #8a6f4d; border-radius: 9px;
+}
+.tile:hover { border-color: #ffb347; background: #4d3a20; }
+.tile.picked { background: #b96a1b; border-color: #ffd97a; color: #fff3d6; }
+
+.feedback { text-align: center; font-size: 20px; min-height: 28px; margin: 0 0 12px; }
+.feedback.good { color: #8fe388; }
+.feedback.bad { color: #ff7a5c; }
+.feedback.hint { color: #d9c49a; }
+.collection { text-align: center; font-size: 17px; color: #c9a86f; }
+.collection-label { font-family: 'Trebuchet MS', Verdana, sans-serif; font-weight: bold; letter-spacing: 1px; }
+
+.over .title { font-size: 46px; }
+.rank { text-align: center; font-size: 24px; letter-spacing: 3px; color: #ffd97a; margin: 4px 0 10px; }
+.final-score { text-align: center; font-size: 30px; font-weight: bold; color: #ffb347; margin: 0 0 18px; }
+.stats {
+  display: grid; grid-template-columns: 1fr auto; gap: 8px 24px;
+  width: 520px; max-width: 100%; margin: 0 auto 18px;
+  font-size: 19px;
+}
+.stats dt { color: #d9c49a; }
+.stats dd { margin: 0; text-align: right; font-weight: bold; }
+.forged-list { text-align: center; font-size: 18px; color: #e8d5b5; margin: 0 0 22px; }
